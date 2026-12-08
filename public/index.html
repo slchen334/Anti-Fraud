@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="守詐零是免費、無廣告、免註冊的全民公益防詐工具，提供可疑訊息與網址的本機風險檢查。">
+  <meta name="theme-color" content="#075985">
+  <title>守詐零｜全民公益防詐平台</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="守詐零首頁"><img src="assets/shield.svg" alt="" width="42" height="42"><span>守詐零</span></a>
+  <nav aria-label="主要導覽">
+    <a href="#text-check">訊息檢測</a><a href="#url-check">網址檢測</a><a href="#ai-check">AI 分析</a><a href="#help">受騙處理</a>
+  </nav>
+  <button id="shareButton" class="button button-small button-outline" type="button">分享網站</button>
+</header>
+<main id="main">
+  <section id="top" class="hero">
+    <div>
+      <p class="eyebrow">免費・無廣告・免註冊</p>
+      <h1>可疑訊息，先查再行動</h1>
+      <p class="lead">在匯款、點連結或提供個資前，先用規則型工具找出常見詐騙訊號。基本檢測不需 Token，內容會在你的瀏覽器中處理。</p>
+      <div class="hero-actions"><a class="button" href="#text-check">立即檢查訊息</a><a class="button button-secondary" href="#help">我可能已經受騙</a></div>
+    </div>
+    <aside class="safety-card" aria-label="重要安全提醒">
+      <strong>先做三件事</strong>
+      <ol><li>停止匯款與操作</li><li>不要提供 OTP、密碼或卡號</li><li>自行找官方管道查證</li></ol>
+      <p>在臺灣可撥 <a href="tel:165">165</a> 諮詢；有人身或即時危險請撥 <a href="tel:110">110</a>。</p>
+    </aside>
+  </section>
+
+  <section class="trust-strip" aria-label="平台原則">
+    <div><strong>0 元</strong><span>基本功能完全免費</span></div>
+    <div><strong>0 廣告</strong><span>不追蹤、不販售內容</span></div>
+    <div><strong>0 Token</strong><span>基本檢測不需 API Key</span></div>
+  </section>
+
+  <section id="text-check" class="tool-section">
+    <div class="section-heading"><p class="step">工具 1</p><h2>可疑訊息檢測</h2><p>貼上 LINE、簡訊、Email 或社群訊息。請先遮蔽姓名、電話、帳號、地址與驗證碼。</p></div>
+    <form id="textForm" class="tool-card">
+      <label for="messageInput">要檢查的訊息</label>
+      <textarea id="messageInput" maxlength="12000" rows="8" placeholder="例如：老師有內線消息，保證獲利，請立即匯款加入 VIP 群組……" required></textarea>
+      <div class="form-row"><span id="messageCount" class="muted">0 / 12,000</span><div><button class="button button-ghost" id="sampleMessage" type="button">帶入安全範例</button><button class="button" type="submit">開始檢測</button></div></div>
+    </form>
+    <div id="textResult" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="url-check" class="tool-section alt">
+    <div class="section-heading"><p class="step">工具 2</p><h2>可疑網址檢測</h2><p>只分析網址字串與內建官方名錄；系統不會主動開啟你貼上的網站。</p></div>
+    <form id="urlForm" class="tool-card">
+      <label for="urlInput">要檢查的網址</label>
+      <input id="urlInput" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com/login" required>
+      <div class="form-row"><span class="muted">不會連線至該網址</span><button class="button" type="submit">檢查網址</button></div>
+    </form>
+    <div id="urlResult" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="ai-check" class="tool-section">
+    <div class="section-heading"><p class="step">選用進階工具</p><h2>自備 API Key 的 AI 分析</h2><p>支援 Gemini、Groq、OpenAI 與 Anthropic。Key 僅用於當次請求，不寫入 Cookie、Local Storage 或資料庫。</p></div>
+    <div class="notice"><strong>隱私提醒：</strong>啟用 AI 時，文字、圖片與 API Key 會經過本網站伺服器轉送至你選擇的供應商。請勿送出真實個資、OTP 或金融資料；不信任網站營運者時，請只用免 Token 功能或自行部署。</div>
+    <form id="aiForm" class="tool-card">
+      <div class="grid-2">
+        <div><label for="provider">AI 供應商</label><select id="provider"><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openai">OpenAI GPT</option><option value="anthropic">Anthropic Claude</option></select></div>
+        <div><label for="model">模型名稱（可修改）</label><input id="model" type="text" value="gemini-2.0-flash" autocomplete="off" required></div>
+      </div>
+      <label for="apiKey">你的 API Key</label><div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="只在本次請求使用" required><button id="toggleKey" type="button" class="button button-ghost" aria-pressed="false">顯示</button></div>
+      <label for="aiMessage">要進一步分析的內容</label><textarea id="aiMessage" maxlength="12000" rows="6" required></textarea>
+      <label for="imageInput">聊天截圖（選填，PNG／JPEG／WebP，最多 4 MB）</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+      <div id="imageStatus" class="muted"></div>
+      <label class="consent"><input id="aiConsent" type="checkbox" required> 我已遮蔽敏感資料，並同意將內容傳送至所選 AI 供應商。</label>
+      <div class="form-row"><span id="aiAvailability" class="status-dot">正在確認 AI 服務狀態…</span><button class="button" type="submit">執行 AI 分析</button></div>
+    </form>
+    <div id="aiResult" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="knowledge" class="info-section">
+    <div class="section-heading"><p class="step">提高警覺</p><h2>常見詐騙訊號</h2></div>
+    <div class="card-grid">
+      <article><h3>假投資</h3><p>保證獲利、老師帶單、先小額獲利，再要求加碼或繳稅才能出金。</p></article>
+      <article><h3>假客服</h3><p>聲稱訂單或分期錯誤，要求操作 ATM、網銀或安裝遠端控制軟體。</p></article>
+      <article><h3>假檢警</h3><p>以涉案、洗錢或凍結帳戶施壓，要求保密並匯入「監管帳戶」。</p></article>
+      <article><h3>帳號盜用</h3><p>以投票、抽獎或認證為由索取簡訊驗證碼、密碼或要求掃描 QR Code。</p></article>
+      <article><h3>交友詐騙</h3><p>快速建立感情後談投資、借款、包裹海關費或緊急醫療費。</p></article>
+      <article><h3>求職詐騙</h3><p>高薪低門檻，要求先繳費、提供帳戶，或代收代轉不明款項。</p></article>
+    </div>
+  </section>
+
+  <section id="help" class="emergency-section">
+    <div class="section-heading"><p class="step">緊急處理</p><h2>如果你已付款或提供資料</h2></div>
+    <ol class="timeline">
+      <li><strong>立刻停止</strong><span>不要再匯款、不要刪除對話，也不要依對方指示安裝軟體。</span></li>
+      <li><strong>聯絡銀行</strong><span>使用卡片或帳戶背面的官方電話，說明疑似受騙並詢問攔阻措施。</span></li>
+      <li><strong>保存證據</strong><span>保留對話、帳號、網址、交易紀錄、時間與收款資訊。</span></li>
+      <li><strong>尋求協助</strong><span>在臺灣撥 165 諮詢或就近報案；有人身危險立即撥 110。</span></li>
+      <li><strong>保護帳號</strong><span>由可信任裝置更改密碼、登出其他工作階段並聯絡相關平台。</span></li>
+    </ol>
+    <div class="hero-actions"><a class="button" href="tel:165">撥打 165</a><a class="button button-danger" href="tel:110">緊急撥打 110</a><a class="button button-outline" href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer">前往 165 官方網站</a></div>
+  </section>
+
+  <section id="privacy" class="info-section compact">
+    <h2>隱私與判斷限制</h2>
+    <ul><li>免 Token 檢測在瀏覽器內執行，不會自動把輸入內容送到伺服器。</li><li>平台不含廣告、追蹤像素或分析碼，也不要求註冊。</li><li>AI 功能必須由使用者自行選擇並提供 Key；費用、額度與資料條款以供應商為準。</li><li>風險分數只是提醒，不是犯罪認定；「未發現風險」也不代表安全。</li><li>內建官方網域名錄有限且可能變動，重要交易仍須自行從官方入口查證。</li></ul>
+  </section>
+</main>
+<footer><p><strong>守詐零 v1.0</strong>｜全民公益防詐平台｜免費、無廣告、不保證 100% 準確</p><p><a href="#privacy">隱私與限制</a> · <a href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer">165 全民防騙網</a></p></footer>
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "守詐零－全民公益防詐平台",
+  "short_name": "守詐零",
+  "description": "免費、無廣告、免註冊的防詐風險檢測工具",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fbfd",
+  "theme_color": "#075985",
+  "icons": [{"src":"assets/shield.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "shou-zha-ling-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "守詐零－全民公益防詐平台 Netlify 網頁版",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node --test",
+    "check": "node --check public/core.js && node --check public/app.js && node --check lib/ai-providers.js && node --check netlify/functions/api.js && npm test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
